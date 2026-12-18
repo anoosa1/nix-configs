@@ -17,28 +17,6 @@
       url = "github:notashelf/nvf";
     };
 
-    # quickshell
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
-
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
-    };
-
-    # dms
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell";
-
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
-    };
-
     # wrappers
     wrappers = {
       url = "github:BirdeeHub/nix-wrapper-modules";
@@ -119,9 +97,42 @@
     };
 
     ## Personal flakes
-    # dar
+    # Dar personal cloud
     dar = {
-      url = "git+ssh://gitea@git.asherif.xyz/anoosa/dar.git";
+      # Keep Dar's pinned nixpkgs: its npm build crashes with our newer version.
+      url = "github:anoosa1/dar";
+    };
+
+    # awm Wayland compositor
+    awm = {
+      url = "git+file:///home/anas/.t3/projects/awm";
+      flake = false;
+    };
+
+    # atk UI toolkit (amenu, amenu-pinentry, amenu-portal)
+    atk = {
+      url = "git+file:///home/anas/.t3/projects/atk";
+
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
+
+    # ashell Wayland desktop & mobile shell
+    ashell = {
+      url = "git+file:///home/anas/.t3/projects/ashell";
+
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+
+        atk = {
+          follows = "atk";
+        };
+      };
     };
 
     # Secrets

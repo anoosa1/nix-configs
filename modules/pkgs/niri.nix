@@ -54,6 +54,11 @@
       };
 
       outputs = {
+        # the laptop panel (2560x1600, 13.3"): what niri picks on its own, and awm's eDP-1 rule
+        eDP-1 = {
+          scale = 1.75;
+        };
+
         HDMI-A-1 = {
           mode = "1920x1080@100.00";
           variable-refresh-rate = _: {};

@@ -1,4 +1,5 @@
 # modules/pkgs/bwmenu-pinentry.nix
+{ inputs, ... }:
 {
   perSystem = { pkgs, lib, ... }: {
     packages.bwmenu-pinentry = pkgs.stdenvNoCC.mkDerivation {
@@ -13,12 +14,11 @@
         pkgs.dash
       ];
 
-      src = pkgs.fetchFromGitea {
-        domain = "git.asherif.xyz";
-        owner = "anoosa";
+      src = pkgs.fetchFromGitHub {
+        owner = "anoosa1";
         repo = "scripts";
-        rev = "master";
-        sha256 = "sha256-EhpcgcZ3xsuMNw9x1G4lJmLaGSKib/OlGRLcwiBb4ng=";
+        rev = "23773ea7cb2fad2949df7a90515463d949464d53";
+        hash = "sha256-AzA5YUgRvaNdSZEgLO/XlDpC2sXmXyjY+4vWOOquA/k=";
       };
 
       dontUnpack = true;
@@ -32,12 +32,12 @@
           --replace-warn "/bin/sh" "${pkgs.dash}/bin/dash"
 
         wrapProgram $out/bin/$name \
-          --prefix PATH : "${lib.makeBinPath [ pkgs.dash pkgs.coreutils pkgs.pass pkgs.bemenu ]}"
+          --prefix PATH : "${lib.makeBinPath [ pkgs.dash pkgs.coreutils pkgs.pass inputs.atk.packages.${pkgs.stdenv.hostPlatform.system}.amenu ]}"
       '';
 
       meta = with lib; {
         description = "rbw pinentry that reads the master password from pass";
-        homepage = "https://git.asherif.xyz/anoosa1/scripts";
+        homepage = "https://github.com/anoosa1/scripts";
         mainProgram = "bwmenu-pinentry.sh";
         license = lib.licenses.gpl3;
         platforms = lib.platforms.all;

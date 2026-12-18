@@ -5,12 +5,17 @@
       pname = "comic-code";
       version = "1.0";
 
-      src = pkgs.fetchFromGitea {
-        domain = "git.asherif.xyz";
-        owner = "anoosa";
-        repo = "comic-code";
-        rev = "master"; 
-        sha256 = "sha256-h9aOHl5zDEL5xkVp14OJzIdiJD1VKp2wub1aswAWqFs=";
+      #src = pkgs.fetchFromGitea {
+      #  domain = "git.asherif.xyz";
+      #  owner = "anoosa";
+      #  repo = "comic-code";
+      #  rev = "master";
+      #  sha256 = "sha256-h9aOHl5zDEL5xkVp14OJzIdiJD1VKp2wub1aswAWqFs=";
+      #};
+
+      src = builtins.fetchGit {
+        url = "ssh://git@github.com/anoosa1/comic-code.git";
+        rev = "f7f01b70625a09fd1b8affc5bde9c5cc42bda9eb";
       };
 
       dontUnpack = true;

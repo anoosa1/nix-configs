@@ -31,7 +31,7 @@
           linger = true;
           group = "anas";
           description = "Anas";
-          extraGroups = [ "wheel" "audio" "immich" "wireshark" ];
+          extraGroups = [ "wheel" "audio" "immich" ];
           openssh = {
             authorizedPrincipals = [
               "anas@astra"
@@ -72,9 +72,9 @@
         EDITOR = "nvim";
 
         __GL_SHADER_DISK_CACHE_PATH = "/tmp";
+        QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
         CUDA_CACHE_PATH = "$XDG_CACHE_HOME/nv";
         ELINKS_CONFDIR = "$XDG_CONFIG_HOME/elinks";
-        PROTONPATH = "${pkgs.proton-ge-bin.steamcompattool}";
         INPUTRC = "$XDG_CONFIG_HOME/sh/inputrc";
         MAIL = "$HOME/.local/var/mail";
         PYTHONPYCACHEPREFIX = "$XDG_CACHE_HOME/python";
@@ -142,17 +142,6 @@
       };
     };
 
-    programs = {
-      newsboat = {
-        extraConfig = ''
-          urls-source "ocnews"
-          ocnews-url "https://hub.asherif.xyz"
-          ocnews-login "anas"
-          ocnews-passwordeval "pass newsboat"
-        '';
-      };
-    };
-
     xresources = {
       path = "${config.xdg.configHome}/Xresources";
     };
@@ -185,191 +174,18 @@
       portal = {
         enable = true;
         xdgOpenUsePortal = true;
-        config.common.default = "*";
+        # amenu for the dialogs it implements, gtk for everything else.
+        config.common = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "amenu" ];
+          "org.freedesktop.impl.portal.AppChooser" = [ "amenu" ];
+          "org.freedesktop.impl.portal.Access" = [ "amenu" ];
+        };
 
         extraPortals = [
+          inputs.atk.packages.${pkgs.stdenv.hostPlatform.system}.amenu-portal
           pkgs.xdg-desktop-portal-gtk
         ];
-      };
-    };
-
-    accounts = {
-      email = {
-        maildirBasePath = ".local/var/mail";
-        accounts = {
-          "anas_sherif1@outlook.com" = {
-            address = "anas_sherif1@outlook.com";
-            userName = "anas_sherif1@outlook.com";
-            passwordCommand = "mutt_oauth2.py ~/.local/share/passwords/outlook.com.gpg";
-            primary = true;
-            realName = "Anas";
-
-            signature = {
-              text = "Anas";
-              showSignature = "append";
-            };
-
-            imap = {
-              host = "outlook.office365.com";
-            };
-
-            smtp = {
-              host = "smtp-mail.outlook.com";
-              port = 587;
-              
-              tls = {
-                useStartTls = true;
-              };
-            };
-
-            mbsync = {
-              enable = true;
-              create = "maildir";
-              expunge = "maildir";
-
-              extraConfig = {
-                remote = {
-                  UseNamespace = "no";
-                };
-              };
-            };
-
-            msmtp = {
-              enable = true;
-            };
-
-            neomutt = {
-              enable = true;
-              mailboxName = "Inbox";
-
-              extraConfig = ''
-                macro index,pager i2 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas@waifu.club<enter><change-folder>!<enter>'
-                macro index,pager i1 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas_sherif1@outlook.com<enter><change-folder>!<enter>'
-              '';
-
-              extraMailboxes = [
-                "Archive"
-                "Drafts"
-                "Junk"
-                "Sent"
-              ];
-            };
-
-            notmuch = {
-              enable = true;
-
-              neomutt = {
-                enable = true;
-
-                virtualMailboxes = [
-                  {
-                    name = "Archive";
-                    query = "folder:anas_sherif1@outlook.com/Archive";
-                  }
-                  {
-                    name = "Drafts";
-                    query = "folder:anas_sherif1@outlook.com/Drafts";
-                  }
-                  {
-                    name = "Inbox";
-                    query = "path:anas_sherif1@outlook.com/Inbox/**";
-                  }
-                  {
-                    name = "Junk";
-                    query = "folder:anas_sherif1@outlook.com/Junk";
-                  }
-                  {
-                    name = "Sent";
-                    query = "folder:anas_sherif1@outlook.com/Sent";
-                  }
-                ];
-              };
-            };
-          };
-
-          "anas@waifu.club" = {
-            address = "anas@waifu.club";
-            userName = "anas@waifu.club";
-            passwordCommand = "pass mail.cock.li";
-            realName = "Anas";
-
-            signature = {
-              text = "Anas";
-              showSignature = "append";
-            };
-
-            imap = {
-              host = "mail.cock.li";
-            };
-
-            smtp = {
-              host = "mail.cock.li";
-            };
-
-            mbsync = {
-              enable = true;
-              create = "maildir";
-              expunge = "maildir";
-            };
-
-            msmtp = {
-              enable = true;
-            };
-
-            neomutt = {
-              enable = true;
-              mailboxName = "Inbox";
-
-              extraConfig = ''
-                macro index,pager i2 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas@waifu.club<enter><change-folder>!<enter>'
-                macro index,pager i1 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas_sherif1@outlook.com<enter><change-folder>!<enter>'
-              '';
-
-              extraMailboxes = [
-                "Archive"
-                "Drafts"
-                "Junk"
-                "Sent"
-                "Trash"
-              ];
-            };
-
-            notmuch = {
-              enable = true;
-
-              neomutt = {
-                enable = true;
-
-                virtualMailboxes = [
-                  {
-                    name = "Archive";
-                    query = "folder:anas@waifu.club/Archive";
-                  }
-                  {
-                    name = "Drafts";
-                    query = "folder:anas@waifu.club/Drafts";
-                  }
-                  {
-                    name = "Inbox";
-                    query = "path:anas@waifu.club/Inbox/**";
-                  }
-                  {
-                    name = "Junk";
-                    query = "folder:anas@waifu.club/Junk";
-                  }
-                  {
-                    name = "Sent";
-                    query = "folder:anas@waifu.club/Sent";
-                  }
-                  {
-                    name = "Trash";
-                    query = "folder:anas@waifu.club/Trash";
-                  }
-                ];
-              };
-            };
-          };
-        };
       };
     };
   };

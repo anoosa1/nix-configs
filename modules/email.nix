@@ -5,6 +5,71 @@
     ];
 
     programs = {
+      newsboat = {
+        enable = true;
+        autoReload = true;
+
+        extraConfig = ''
+          urls-source "ocnews"
+          ocnews-url "https://hub.asherif.xyz"
+          ocnews-login "anas"
+          ocnews-passwordeval "pass newsboat"
+
+          #show-read-feeds no
+          #external-url-viewer "urlscan -dc -r 'handler.sh {}'"
+          browser "handler.sh --menu"
+
+          bind-key j down
+          bind-key k up
+          bind-key j next articlelist
+          bind-key k prev articlelist
+          bind-key J next-feed articlelist
+          bind-key K prev-feed articlelist
+          bind-key G end
+          bind-key g home
+          bind-key d pagedown
+          bind-key u pageup
+          bind-key l open
+          bind-key h quit
+          bind-key a toggle-article-read
+          bind-key n next-unread
+          bind-key N prev-unread
+          bind-key D pb-download
+          bind-key U show-urls
+          bind-key x pb-delete
+
+          color listnormal cyan default
+          color listfocus black yellow standout bold
+          color listnormal_unread blue default
+          color listfocus_unread yellow default bold
+          color info red black bold
+          color article white default bold
+
+          macro , open-in-browser
+          macro t set browser "handler.sh --qndl" ; open-in-browser ; set browser handler.sh
+          macro a set browser "tsp yt-dlp --embed-metadata -xic -f bestaudio/best --restrict-filenames" ; open-in-browser ; set browser handler.sh
+          macro v set browser "setsid -f mpv" ; open-in-browser ; set browser handler.sh
+          macro w set browser "elinks" ; open-in-browser ; set browser handler.sh
+          macro d set browser "handler.sh --menu" ; open-in-browser ; set browser handler.sh
+          macro c set browser "echo %u | xclip -r -sel c" ; open-in-browser ; set browser handler.sh
+          macro C set browser "youtube-viewer --comments=%u" ; open-in-browser ; set browser handler.sh
+          macro p set browser "peertubetorrent %u 1080" ; open-in-browser ; set browser handler.sh
+
+          highlight all "---.*---" yellow
+          highlight feedlist ".*(0/0))" black
+          highlight article "(^Feed:.*|^Title:.*|^Author:.*)" cyan default bold
+          highlight article "(^Link:.*|^Date:.*)" default default
+          highlight article "https?://[^ ]+" green default
+          highlight article "^(Title):.*$" blue default
+          highlight article "\\[[0-9][0-9]*\\]" magenta default bold
+          highlight article "\\[image\\ [0-9]+\\]" green default bold
+          highlight article "\\[embedded flash: [0-9][0-9]*\\]" green default bold
+          highlight article ":.*\\(link\\)$" cyan default
+          highlight article ":.*\\(image\\)$" blue default
+          highlight article ":.*\\(embedded flash\\)$" magenta default
+        '';
+      };
+
       mbsync = {
         enable = true;
         package = pkgs.isync.override { withCyrusSaslXoauth2 = true; };
@@ -678,6 +743,186 @@
               notify-send "New Mail" "You have $COUNT new messages."
             fi
           '';
+        };
+      };
+    };
+
+    accounts = {
+      email = {
+        maildirBasePath = ".local/var/mail";
+        accounts = {
+          "anas_sherif1@outlook.com" = {
+            address = "anas_sherif1@outlook.com";
+            userName = "anas_sherif1@outlook.com";
+            passwordCommand = "mutt_oauth2.py ~/.local/share/passwords/outlook.com.gpg";
+            primary = true;
+            realName = "Anas";
+
+            signature = {
+              text = "Anas";
+              showSignature = "append";
+            };
+
+            imap = {
+              host = "outlook.office365.com";
+            };
+
+            smtp = {
+              host = "smtp-mail.outlook.com";
+              port = 587;
+
+              tls = {
+                useStartTls = true;
+              };
+            };
+
+            mbsync = {
+              enable = true;
+              create = "maildir";
+              expunge = "maildir";
+
+              extraConfig = {
+                remote = {
+                  UseNamespace = "no";
+                };
+              };
+            };
+
+            msmtp = {
+              enable = true;
+            };
+
+            neomutt = {
+              enable = true;
+              mailboxName = "Inbox";
+
+              extraConfig = ''
+                macro index,pager i2 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas@waifu.club<enter><change-folder>!<enter>'
+                macro index,pager i1 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas_sherif1@outlook.com<enter><change-folder>!<enter>'
+              '';
+
+              extraMailboxes = [
+                "Archive"
+                "Drafts"
+                "Junk"
+                "Sent"
+              ];
+            };
+
+            notmuch = {
+              enable = true;
+
+              neomutt = {
+                enable = true;
+
+                virtualMailboxes = [
+                  {
+                    name = "Archive";
+                    query = "folder:anas_sherif1@outlook.com/Archive";
+                  }
+                  {
+                    name = "Drafts";
+                    query = "folder:anas_sherif1@outlook.com/Drafts";
+                  }
+                  {
+                    name = "Inbox";
+                    query = "path:anas_sherif1@outlook.com/Inbox/**";
+                  }
+                  {
+                    name = "Junk";
+                    query = "folder:anas_sherif1@outlook.com/Junk";
+                  }
+                  {
+                    name = "Sent";
+                    query = "folder:anas_sherif1@outlook.com/Sent";
+                  }
+                ];
+              };
+            };
+          };
+
+          "anas@waifu.club" = {
+            address = "anas@waifu.club";
+            userName = "anas@waifu.club";
+            passwordCommand = "pass mail.cock.li";
+            realName = "Anas";
+
+            signature = {
+              text = "Anas";
+              showSignature = "append";
+            };
+
+            imap = {
+              host = "mail.cock.li";
+            };
+
+            smtp = {
+              host = "mail.cock.li";
+            };
+
+            mbsync = {
+              enable = true;
+              create = "maildir";
+              expunge = "maildir";
+            };
+
+            msmtp = {
+              enable = true;
+            };
+
+            neomutt = {
+              enable = true;
+              mailboxName = "Inbox";
+
+              extraConfig = ''
+                macro index,pager i2 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas@waifu.club<enter><change-folder>!<enter>'
+                macro index,pager i1 '<sync-mailbox><enter-command>source ~/.local/etc/neomutt/anas_sherif1@outlook.com<enter><change-folder>!<enter>'
+              '';
+
+              extraMailboxes = [
+                "Archive"
+                "Drafts"
+                "Junk"
+                "Sent"
+                "Trash"
+              ];
+            };
+
+            notmuch = {
+              enable = true;
+
+              neomutt = {
+                enable = true;
+
+                virtualMailboxes = [
+                  {
+                    name = "Archive";
+                    query = "folder:anas@waifu.club/Archive";
+                  }
+                  {
+                    name = "Drafts";
+                    query = "folder:anas@waifu.club/Drafts";
+                  }
+                  {
+                    name = "Inbox";
+                    query = "path:anas@waifu.club/Inbox/**";
+                  }
+                  {
+                    name = "Junk";
+                    query = "folder:anas@waifu.club/Junk";
+                  }
+                  {
+                    name = "Sent";
+                    query = "folder:anas@waifu.club/Sent";
+                  }
+                  {
+                    name = "Trash";
+                    query = "folder:anas@waifu.club/Trash";
+                  }
+                ];
+              };
+            };
+          };
         };
       };
     };

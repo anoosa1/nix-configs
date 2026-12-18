@@ -35,7 +35,6 @@
       packages = [
         self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code
         pkgs.noto-fonts
-        pkgs.noto-fonts-cjk-sans
         pkgs.noto-fonts-color-emoji
       ];
     };
@@ -295,9 +294,7 @@
         self.packages.${pkgs.stdenv.hostPlatform.system}.yazi
         pkgs.codex
         pkgs.claude-code
-        pkgs.antigravity-cli
-        pkgs.antigravity-acp
-        self.packages.${pkgs.stdenv.hostPlatform.system}.t3code
+        self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
         pkgs.tea
         pkgs.git
         pkgs.fastfetch
@@ -314,11 +311,15 @@
       settings = {
         experimental-features = ["nix-command" "flakes"];
         auto-optimise-store = true;
+        trusted-users = [ "root" "@wheel" ];
         substituters = [
           "https://cache.nixos.org"
         ];
   
         trusted-public-keys = [
+          # Pixel 6 (oriole): signs the aarch64 packages it builds for its checkpoints
+          # (key in /var/lib/pixel6/nix-signing on the phone).
+          "oriole-1:TDdZRC9Y5RB379M7YMK0TiLcXsYmob75t/0VJ0wMLxs="
         ];
       };
   
@@ -349,6 +350,8 @@
   
     ## services
     services = {
+      speechd.enable = false;
+
       # dbus
       dbus = {
         enable = true;

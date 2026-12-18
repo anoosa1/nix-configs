@@ -14,26 +14,17 @@
       stateVersion = "24.11";
 
       packages = [
-        #pkgs.renameutils
         pkgs.bat
         pkgs.bat-extras.batdiff
         pkgs.bat-extras.batgrep
         pkgs.bat-extras.batman
-        pkgs.bat-extras.prettybat
-        pkgs.ctpv
-        pkgs.dua
         pkgs.dust
-        pkgs.eva
         pkgs.eza
         pkgs.fd
         pkgs.file
         pkgs.fzf
-        pkgs.p7zip
         pkgs.ripgrep
         pkgs.rsync
-        pkgs.unrar
-        pkgs.unzip
-        pkgs.yt-dlp
       ];
     };
 
@@ -61,66 +52,6 @@
 
         #stdlib = ''
         #'';
-      };
-
-      newsboat = {
-        enable = true;
-        autoReload = true;
-
-        extraConfig = ''
-          #show-read-feeds no
-          #external-url-viewer "urlscan -dc -r 'handler.sh {}'"
-          browser "handler.sh --menu"
-          
-          bind-key j down
-          bind-key k up
-          bind-key j next articlelist
-          bind-key k prev articlelist
-          bind-key J next-feed articlelist
-          bind-key K prev-feed articlelist
-          bind-key G end
-          bind-key g home
-          bind-key d pagedown
-          bind-key u pageup
-          bind-key l open
-          bind-key h quit
-          bind-key a toggle-article-read
-          bind-key n next-unread
-          bind-key N prev-unread
-          bind-key D pb-download
-          bind-key U show-urls
-          bind-key x pb-delete
-          
-          color listnormal cyan default
-          color listfocus black yellow standout bold
-          color listnormal_unread blue default
-          color listfocus_unread yellow default bold
-          color info red black bold
-          color article white default bold
-          
-          macro , open-in-browser
-          macro t set browser "handler.sh --qndl" ; open-in-browser ; set browser handler.sh
-          macro a set browser "tsp yt-dlp --embed-metadata -xic -f bestaudio/best --restrict-filenames" ; open-in-browser ; set browser handler.sh
-          macro v set browser "setsid -f mpv" ; open-in-browser ; set browser handler.sh
-          macro w set browser "elinks" ; open-in-browser ; set browser handler.sh
-          macro d set browser "handler.sh --menu" ; open-in-browser ; set browser handler.sh
-          macro c set browser "echo %u | xclip -r -sel c" ; open-in-browser ; set browser handler.sh
-          macro C set browser "youtube-viewer --comments=%u" ; open-in-browser ; set browser handler.sh
-          macro p set browser "peertubetorrent %u 1080" ; open-in-browser ; set browser handler.sh
-          
-          highlight all "---.*---" yellow
-          highlight feedlist ".*(0/0))" black
-          highlight article "(^Feed:.*|^Title:.*|^Author:.*)" cyan default bold
-          highlight article "(^Link:.*|^Date:.*)" default default
-          highlight article "https?://[^ ]+" green default
-          highlight article "^(Title):.*$" blue default
-          highlight article "\\[[0-9][0-9]*\\]" magenta default bold
-          highlight article "\\[image\\ [0-9]+\\]" green default bold
-          highlight article "\\[embedded flash: [0-9][0-9]*\\]" green default bold
-          highlight article ":.*\\(link\\)$" cyan default
-          highlight article ":.*\\(image\\)$" blue default
-          highlight article ":.*\\(embedded flash\\)$" magenta default
-        '';
       };
 
       git = {
@@ -155,180 +86,9 @@
         };
       };
 
-      gitui = {
-        enable = true;
-
-        theme = ''
-          (
-            selected_tab: Some("Reset"),
-            command_fg: Some("#cdd6f4"),
-            selection_bg: Some("#585b70"),
-            selection_fg: Some("#cdd6f4"),
-            cmdbar_bg: Some("#181825"),
-            cmdbar_extra_lines_bg: Some("#181825"),
-            disabled_fg: Some("#7f849c"),
-            diff_line_add: Some("#a6e3a1"),
-            diff_line_delete: Some("#f38ba8"),
-            diff_file_added: Some("#a6e3a1"),
-            diff_file_removed: Some("#eba0ac"),
-            diff_file_moved: Some("#cba6f7"),
-            diff_file_modified: Some("#fab387"),
-            commit_hash: Some("#b4befe"),
-            commit_time: Some("#bac2de"),
-            commit_author: Some("#74c7ec"),
-            danger_fg: Some("#f38ba8"),
-            push_gauge_bg: Some("#89b4fa"),
-            push_gauge_fg: Some("#1e1e2e"),
-            tag_fg: Some("#f5e0dc"),
-            branch_fg: Some("#94e2d5")
-          )
-        '';
-      };
-
       gpg = {
         enable = true;
         homedir = "${config.xdg.dataHome}/gnupg";
-      };
-
-      lf = {
-        enable = true;
-
-        previewer = {
-          keybinding = "=";
-          source = "${pkgs.ctpv}/bin/ctpv";
-        };
-
-        settings = {
-          #hiddenfiles = ".*:*.aux:*.log:*.bbl:*.bcf:*.blg:*.run.xml";
-          icons = true;
-          ifs = "\\n";
-          period = 1;
-          scrolloff = 10;
-          shell = "bash";
-          shellopts = "-eu";
-        };
-
-        commands = {
-          on-quit = "%${pkgs.ctpv}/bin/ctpv -e $id";
-          copyto = ''
-            ''${{
-            clear; tput cup $(($(tput lines)/3)); tput bold
-            set -f
-            clear; echo "Copy to where?"
-            dest="$(sed -e 's/\s*#.*//' -e '/^$/d' -e 's/^\S*\s*//' ${config.xdg.configHome}/bm-dirs | fzf | sed 's|~|$HOME|')" &&
-            for x in $fx; do
-                    eval cp -ivr \"$x\" \"$dest\"
-            done &&
-            notify-send "📋 File(s) copied." "File(s) copies to $dest."
-            }}
-          '';
-          moveto = ''
-            ''${{
-            clear; tput cup $(($(tput lines)/3)); tput bold
-            set -f
-            clear; echo "Move to where?"
-            dest="$(sed -e 's/\s*#.*//' -e '/^$/d' -e 's/^\S*\s*//' $XDG_CONFIG_HOME/bm-dirs | fzf | sed 's|~|$HOME|')" &&
-            for x in $fx; do
-                    eval mv -iv \"$x\" \"$dest\"
-            done &&
-            notify-send "🚚 File(s) moved." "File(s) moved to $dest."
-            }}
-          '';
-          delete = ''
-            ''${{
-            clear; tput cup $(($(tput lines)/3)); tput bold
-            set -f
-            printf "%s\n\t" "$fx"
-            printf "delete?[y/N]"
-            read ans
-            [ $ans = "y" ] && rm -rf -- $fx
-            }}
-          '';
-          extract = ''
-            ''${{
-            clear; tput cup $(($(tput lines)/3)); tput bold
-            set -f
-            printf "%s\n\t" "$fx"
-            printf "extract?[y/N]"
-            read ans
-            [ $ans = "y" ] &&
-            case $fx in
-              *.tar.bz2)  tar xjf  $fx   ;;
-              *.tar.gz)   tar xzf  $fx   ;;
-              *.bz2)      buzip2   $fx   ;;
-              *.rar)      unrar e   $fx   ;;
-              *.gz)       gunzip     $fx   ;;
-              *.tar)      tar xf   $fx   ;;
-              *.tbz2)     tar xjf  $fx   ;;
-              *.tgz)      tar xzf  $fx   ;;
-              *.zip)      unzip     $fx   ;;
-              *.Z)        uncompress $fx   ;;
-              *.7z)       7z x      $fx   ;;
-              *.tar.xz)   tar xf   $fx   ;;
-            esac
-            }}
-          '';
-          mkdir = "$mkdir -p \"$(echo $* | tr ' ' '\\ ')\"";
-          open = ''
-            ''${{
-            case $(file --mime-type "$(readlink -f $f)" -b) in
-                image/vnd.djvu|application/pdf|application/octet-stream|application/postscript) setsid -f zathura $fx >/dev/null 2>&1 ;;
-                text/*|application/json|inode/x-empty|application/x-subrip) $EDITOR $fx;;
-                #image/*) rotdir.sh $f |
-                #  grep -i "\.\(png\|jpg\|jpeg\|gif\|webp\|avif\|tif\|ico\)\(_large\)*$" | 
-                #  setsid -f nsxiv -aio 2>/dev/null | while read -r file; do
-                #    [ -z "$file" ] && continue
-                #    lf -remote "send select \"$file\""
-                #    lf -remote "send toggle"
-                #  done & ;;
-                image/*)
-                  ls | grep -i "\.\(png\|jpg\|jpeg\|gif\|webp\|avif\|tif\|ico\)\(_large\)*$" | \
-                  imv -n "$(basename "$f")" -c 'bind <Return> exec echo $imv_current_file' - 2>/dev/null | \
-                  while read -r file; do
-                      [ -z "$file" ] && continue
-                      lf -remote "send select \"$file\""
-                      lf -remote "send toggle"
-                  done & ;;
-                audio/*|video/x-ms-asf) mpv --audio-display=no $f ;;
-                video/*) setsid -f mpv $f -quiet >/dev/null 2>&1 ;;
-                application/pdf|application/vnd.djvu|application/epub*) setsid -f zathura $fx >/dev/null 2>&1 ;;
-                application/pgp-encrypted) $EDITOR $fx ;;
-                *) for f in $fx; do setsid -f $OPENER $f >/dev/null 2>&1; done;;
-            esac
-            }}
-          '';
-        };
-        keybindings = {
-          "<enter>" = "shell";
-          "A" = ":rename; cmd-end";
-          "a" = "&xdg-open \"$f\"";
-          "B" = "qmv";
-          "C" = "copyto";
-          "c" = "push A<c-u>";
-          "D" = "delete";
-          "E" = "extract";
-          "<c-e>" = "down";
-          "<c-f>" = "$lf -remote \"send $id select \"$(fzf)\"\"";
-          "g" = "top";
-          "I" = ":rename; cmd-home";
-          "i" = ":rename; cmd-right";
-          "J" = "$lf -remote \"send $id cd $(sed -e 's/\\s*#.*//' -e '/^$/d' -e 's/^\\S*\\s*//' ${config.xdg.configHome}/bm-dirs | fzf)\"";
-          "M" = "moveto";
-          "<c-n>" = "push :mkdir<space>";
-          "<c-r>" = "reload";
-          "<c-s>" = "set hidden!";
-          "V" = "push :!nvim<space>";
-          "W" = "$setsid -f $TERMINAL >/dev/null 2>&1";
-          "X" = "!$f";
-          "x" = "$$f";
-          "Y" = "$printf \"%s\" \"$fx\" | wl-copy --trim-newline";
-          "<c-y>" = "up";
-        };
-        extraConfig = ''
-          source "~/.local/etc/shortcuts.d/shortcuts.lf"
-          &${pkgs.ctpv}/bin/ctpv -s $id
-          set cleaner ${pkgs.ctpv}/bin/ctpvclear
-        '';
       };
 
       zoxide = {
@@ -418,11 +178,6 @@
           zle -N zle-line-init
           echo -ne '\e[5 q' # Use beam shape cursor on startup.
           preexec() { echo -ne '\e[5 q' ;}
-          lfcd () { cd "$(command lf -print-last-dir "$@")" }
-          bindkey -s '^o' '^ulfcd\n'
-
-          bindkey -s '^a' '^ueva\n'
-
           bindkey -s '^f' '^ucd "$(fd --type=directory | sk)"\n'
 
           bindkey '^[[P' delete-char
@@ -465,20 +220,14 @@
         '';
 
         pinentry = {
-          package = pkgs.pinentry-bemenu;
-          program = "pinentry-bemenu";
+          package = inputs.atk.packages.${pkgs.stdenv.hostPlatform.system}.amenu-pinentry;
+          program = "amenu-pinentry";
         };
       };
     };
 
     xdg = {
       configFile = {
-        "ctpv/config" = {
-          text = ''
-            set chafasixel
-          '';
-        };
-
         "pass-git-helper/git-pass-mapping.ini" = {
           text = ''
             [github.com]
@@ -486,88 +235,6 @@
    
             [dar.asherif.xyz]
             target=git-dar
-          '';
-        };
-
-        "lf/icons" = {
-          text = ''
-            di 
-            fi 
-            tw 🤝
-            ow 
-            ln 
-            or X
-            ex 
-            *.txt 
-            *.mom 
-            *.me 
-            *.ms 
-            *.png 
-            *.webp 
-            *.ico 
-            *.jpg 
-            *.jpe 
-            *.jpeg 
-            *.gif 
-            *.svg 
-            *.tif 
-            *.tiff 
-            *.xcf 
-            *.html 
-            *.xml 
-            *.gpg 
-            *.pgp 
-            *.css 
-            *.pdf 
-            *.djvu 
-            *.epub 
-            *.csv 
-            *.xlsx 
-            *.tex 
-            *.md 
-            *.r 
-            *.R 
-            *.rmd 
-            *.Rmd 
-            *.m 
-            *.mp3 
-            *.opus 
-            *.ogg 
-            *.m4a 
-            *.flac 
-            *.wav 
-            *.mkv 
-            *.mp4 
-            *.webm 
-            *.mpeg 
-            *.avi 
-            *.mov 
-            *.mpg 
-            *.wmv 
-            *.m4b 
-            *.flv 
-            *.zip 
-            *.rar 
-            *.7z 
-            *.tar 
-            *.z64 
-            *.v64 
-            *.n64 
-            *.gba 
-            *.nes 
-            *.gdi 
-            *.1 
-            *.nfo 
-            *.info 
-            *.log 
-            *.iso 
-            *.img 
-            *.bib 
-            *.ged 
-            *.part 
-            *.torrent 
-            *.jar 
-            *.java 
           '';
         };
       };

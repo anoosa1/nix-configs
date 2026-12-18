@@ -19,6 +19,22 @@
       inputs.impermanence.nixosModules.impermanence
     ];
 
+    home-manager = {
+      users = {
+        anas = {
+          imports = [
+            self.homeModules.email
+          ];
+
+          home = {
+            sessionVariables = {
+              PROTONPATH = "${pkgs.proton-ge-bin.steamcompattool}";
+            };
+          };
+        };
+      };
+    };
+
     programs = {
       gamescope = {
         enable = true;
@@ -277,6 +293,13 @@
       # system packages
       systemPackages = [
         pkgs.bluetui
+        pkgs.prismlauncher
+        pkgs.steam-run
+        self.packages.${pkgs.stdenv.hostPlatform.system}.stardew-valley
+        self.packages.${pkgs.stdenv.hostPlatform.system}.discordo
+        self.packages.${pkgs.stdenv.hostPlatform.system}.wptui
+        pkgs.antigravity-acp
+        self.packages.${pkgs.stdenv.hostPlatform.system}.t3code
         pkgs.steam-tui
         pkgs.steamcmd
         pkgs.vintagestory

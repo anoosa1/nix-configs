@@ -13,12 +13,11 @@
         pkgs.dash
       ];
 
-      src = pkgs.fetchFromGitea {
-        domain = "git.asherif.xyz";
-        owner = "anoosa";
+      src = pkgs.fetchFromGitHub {
+        owner = "anoosa1";
         repo = "scripts";
-        rev = "master"; 
-        sha256 = "sha256-EhpcgcZ3xsuMNw9x1G4lJmLaGSKib/OlGRLcwiBb4ng=";
+        rev = "23773ea7cb2fad2949df7a90515463d949464d53";
+        hash = "sha256-AzA5YUgRvaNdSZEgLO/XlDpC2sXmXyjY+4vWOOquA/k=";
       };
 
       dontUnpack = true;
@@ -37,7 +36,7 @@
 
       meta = with lib; {
         description = "Bookmark stuff with bemenu";
-        homepage = "https://git.asherif.xyz/anoosa1/scripts";
+        homepage = "https://github.com/anoosa1/scripts";
         mainProgram = "bookmarks.sh";
         license = lib.licenses.gpl3;
         platforms = lib.platforms.all;
