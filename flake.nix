@@ -97,6 +97,9 @@
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } {
     systems = [ ];
-    imports = [ (inputs.import-tree ./modules) ];
+    imports = [
+      inputs.home-manager.flakeModules.home-manager
+      (inputs.import-tree ./modules)
+    ];
   };
 }
