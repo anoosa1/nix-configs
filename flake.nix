@@ -12,22 +12,6 @@
       url = "github:vic/import-tree";
     };
 
-    # nvf
-    nvf = {
-      url = "github:notashelf/nvf";
-    };
-
-    # wrappers
-    wrappers = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
-    
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
-    };
-
     # disko
     disko = {
       url = "github:nix-community/disko";
@@ -80,12 +64,6 @@
       };
     };
 
-    # rust-overlay
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # stylix
     stylix = {
       url = "github:danth/stylix";
@@ -103,36 +81,11 @@
       url = "github:anoosa1/dar";
     };
 
-    # awm Wayland compositor
-    awm = {
-      url = "git+file:///home/anas/.t3/projects/awm";
-      flake = false;
-    };
-
-    # atk UI toolkit (amenu, amenu-pinentry, amenu-portal)
-    atk = {
-      url = "git+file:///home/anas/.t3/projects/atk";
-
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
-    };
-
-    # ashell Wayland desktop & mobile shell
-    ashell = {
-      url = "git+file:///home/anas/.t3/projects/ashell";
-
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-
-        atk = {
-          follows = "atk";
-        };
-      };
+    apkgs = {
+      url = "github:anoosa1/apkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
     };
 
     # Secrets
@@ -143,19 +96,7 @@
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-    perSystem = { pkgs, system, ... }: {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        overlays = [
-          inputs.rust-overlay.overlays.default
-        ];
-        config.allowUnfree = true;
-      };
-
-      wrappers.pkgs = pkgs; # choose a different `pkgs`
-      wrappers.control_type = "exclude"; # | "build" (default: "exclude")
-    };
-    systems = inputs.nixpkgs.lib.platforms.all;
-    imports = [ inputs.wrappers.flakeModules.wrappers (inputs.import-tree ./modules) ];
+    systems = [ ];
+    imports = [ (inputs.import-tree ./modules) ];
   };
 }

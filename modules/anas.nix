@@ -183,7 +183,7 @@
         };
 
         extraPortals = [
-          inputs.atk.packages.${pkgs.stdenv.hostPlatform.system}.amenu-portal
+          pkgs.apkgs.amenu-portal
           pkgs.xdg-desktop-portal-gtk
         ];
       };

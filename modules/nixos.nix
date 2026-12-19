@@ -1,5 +1,4 @@
 {
-  self,
   inputs,
   ...
 }:
@@ -8,6 +7,7 @@
     ## nixpkgs
     nixpkgs = {
       hostPlatform = lib.mkDefault "x86_64-linux";
+      overlays = [ inputs.apkgs.overlays.default ];
   
       config = {
         # allow unfree packages
@@ -33,7 +33,7 @@
 
     fonts = {
       packages = [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code
+        pkgs.apkgs.comic-code
         pkgs.noto-fonts
         pkgs.noto-fonts-color-emoji
       ];
@@ -287,20 +287,16 @@
   
       # system packages
       systemPackages = [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code
-        self.packages.${pkgs.stdenv.hostPlatform.system}.kitty
-        self.packages.${pkgs.stdenv.hostPlatform.system}.neovim
-        self.packages.${pkgs.stdenv.hostPlatform.system}.tmux
-        self.packages.${pkgs.stdenv.hostPlatform.system}.yazi
-        pkgs.codex
-        pkgs.claude-code
-        self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
-        pkgs.tea
+        pkgs.apkgs.comic-code
+        pkgs.apkgs.kitty
+        pkgs.apkgs.neovim
+        pkgs.apkgs.tmux
+        pkgs.apkgs.yazi
+        pkgs.apkgs.codex
+        pkgs.apkgs.claude-code
+        pkgs.apkgs.antigravity-cli
         pkgs.git
         pkgs.fastfetch
-        pkgs.ffmpeg
-        pkgs.linux-firmware
-        pkgs.sops
       ];
     };
   

@@ -1,6 +1,5 @@
 {
   inputs,
-  self,
   ...
 }:
 {
@@ -31,12 +30,12 @@
       fonts = {
         serif = {
           name = "Comic Code";
-          package = self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code;
+          package = pkgs.apkgs.comic-code;
         };
 
         sansSerif = {
           name = "Comic Code";
-          package = self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code;
+          package = pkgs.apkgs.comic-code;
         };
 
         sizes = {
@@ -48,11 +47,11 @@
 
         monospace = {
           name = "Comic Code";
-          package = self.packages.${pkgs.stdenv.hostPlatform.system}.comic-code;
+          package = pkgs.apkgs.comic-code;
         };
 
         emoji = {
-          package = pkgs.font-awesome-pro;
+          package = pkgs.apkgs.font-awesome-pro;
           name = "Font Awesome 6 Pro Regular";
         };
       };

@@ -69,8 +69,8 @@
 
         agent = {
           enable = true;
-          package = pkgs.codex;
-          claude.package = pkgs.claude-code;
+          package = pkgs.apkgs.codex;
+          claude.package = pkgs.apkgs.claude-code;
           userId = "2d81f169-5a28-4b3a-b404-2b2f3f57b179";
           gitHosts = [ "github.com" ];
         };

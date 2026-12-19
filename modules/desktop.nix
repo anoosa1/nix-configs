@@ -6,7 +6,7 @@
 {
   flake.nixosModules.desktop = { lib, pkgs, ... }: {
     imports = [
-      self.nixosModules.awm
+      inputs.apkgs.nixosModules.awm
       self.nixosModules.atk-greeter
     ];
 
@@ -215,15 +215,15 @@
   flake.homeModules.desktop = { config, lib, pkgs, ... }: {
     imports = [
       self.homeModules.ashell
-      self.homeModules.awm
+      inputs.apkgs.homeModules.awm
     ];
 
     home.packages = with pkgs; [
-      self.packages.${pkgs.stdenv.hostPlatform.system}.handler
-      self.packages.${pkgs.stdenv.hostPlatform.system}.bwmenu
-      self.packages.${pkgs.stdenv.hostPlatform.system}.aview
+      apkgs.handler
+      apkgs.bwmenu
+      apkgs.aview
       #logseq
-      bemenu
+      apkgs.bemenu
       gamescope
       keyutils
       libnotify
@@ -272,7 +272,7 @@
         settings = {
           email = "anas@asherif.xyz";
           base_url = "https://passwords.asherif.xyz";
-          pinentry = self.packages.${pkgs.stdenv.hostPlatform.system}.bwmenu-pinentry;
+          pinentry = pkgs.apkgs.bwmenu-pinentry;
         };
       };
 

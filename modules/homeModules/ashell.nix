@@ -3,23 +3,19 @@
 # User-side ashell desktop/mobile Wayland shell configuration aligned with
 # Catppuccin Mocha (pink accent) and Comic Code typography.
 {
-  self,
   inputs,
   ...
 }:
 {
   flake.homeModules.ashell = { pkgs, lib, ... }:
-    let
-      system = pkgs.stdenv.hostPlatform.system;
-    in
     {
       imports = [
-        inputs.ashell.homeModules.ashell
+        inputs.apkgs.homeModules.ashell
       ];
 
       programs.ashell = {
         formFactor = lib.mkDefault "desktop";
-        fontFile = lib.mkDefault "${self.packages.${system}.comic-code}/share/fonts/opentype/Comic Code.otf";
+        fontFile = lib.mkDefault "${pkgs.apkgs.comic-code}/share/fonts/opentype/Comic Code.otf";
         arabicFontFile = lib.mkDefault "${pkgs.noto-fonts}/share/fonts/noto/NotoSansArabic.ttf";
 
         systemd = {

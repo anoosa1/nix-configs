@@ -295,11 +295,11 @@
         pkgs.bluetui
         pkgs.prismlauncher
         pkgs.steam-run
-        self.packages.${pkgs.stdenv.hostPlatform.system}.stardew-valley
-        self.packages.${pkgs.stdenv.hostPlatform.system}.discordo
-        self.packages.${pkgs.stdenv.hostPlatform.system}.wptui
+        pkgs.apkgs.stardew-valley
+        pkgs.apkgs.discordo
+        pkgs.apkgs.wptui
         pkgs.antigravity-acp
-        self.packages.${pkgs.stdenv.hostPlatform.system}.t3code
+        pkgs.apkgs.t3code
         pkgs.steam-tui
         pkgs.steamcmd
         pkgs.vintagestory

@@ -1,6 +1,5 @@
 {
   inputs,
-  self,
   ...
 }:
 {
@@ -17,8 +16,8 @@
         unzip ${../ATMGravitas2-server-0.9.4.zip} -d $out/
       '';
 
-      forgeServer = self.packages.${pkgs.stdenv.hostPlatform.system}.forge-server or
-        (throw "forge-server package not found. Make sure modules/pkgs/forge-server.nix is tracked by git.");
+      forgeServer = pkgs.apkgs.forge-server or
+        (throw "Gravitas 2 requires forge-server in apkgs.");
     in
     {
     imports = [

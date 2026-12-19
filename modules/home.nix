@@ -1,7 +1,5 @@
 {
   inputs,
-  lib,
-  self,
   ...
 }:
 {
@@ -14,7 +12,7 @@
       stateVersion = "24.11";
 
       packages = [
-        pkgs.bat
+        pkgs.apkgs.bat
         pkgs.bat-extras.batdiff
         pkgs.bat-extras.batgrep
         pkgs.bat-extras.batman
@@ -220,7 +218,7 @@
         '';
 
         pinentry = {
-          package = inputs.atk.packages.${pkgs.stdenv.hostPlatform.system}.amenu-pinentry;
+          package = pkgs.apkgs.amenu-pinentry;
           program = "amenu-pinentry";
         };
       };

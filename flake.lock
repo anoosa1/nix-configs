@@ -1,14 +1,47 @@
 {
   "nodes": {
-    "ashell": {
+    "apkgs": {
       "inputs": {
-        "atk": [
-          "atk"
+        "ashell": "ashell",
+        "atk": "atk",
+        "awm": "awm",
+        "comic-code": "comic-code",
+        "discordo": "discordo",
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "font-awesome-pro": "font-awesome-pro",
+        "fourget": "fourget",
+        "import-tree": [
+          "import-tree"
         ],
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "nvf": "nvf",
+        "scripts": "scripts",
+        "stardew-valley": "stardew-valley",
+        "t3code": "t3code",
+        "wptui": "wptui",
+        "wrappers": "wrappers",
+        "zigpeek": "zigpeek"
       },
+      "locked": {
+        "lastModified": 1797662311,
+        "narHash": "sha256-WsOKBrdU2N+eHFcwzqWZMfKY/mx23rc7T0a0gO5SPFg=",
+        "owner": "anoosa1",
+        "repo": "apkgs",
+        "rev": "7e328f022482c4f629f14eaabd2d71c1c0de2dc8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anoosa1",
+        "repo": "apkgs",
+        "type": "github"
+      }
+    },
+    "ashell": {
+      "flake": false,
       "locked": {
         "lastModified": 1797324606,
         "narHash": "sha256-8aAcm4jOsZfEOGnff6lGvhNB9dH285rQ7vBZF0t3nMY=",
@@ -24,11 +57,7 @@
       }
     },
     "atk": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
         "lastModified": 1797321073,
         "narHash": "sha256-vLvkKYoiHZJCU0qswG4tpXGNqWP1ND+x4LntIKrmdP0=",
@@ -127,6 +156,22 @@
         "type": "github"
       }
     },
+    "comic-code": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797433917,
+        "narHash": "sha256-rTbVTvKr1xpyXdrpZw/9bCu8L1VX6NIlQC/XGepyZiw=",
+        "ref": "refs/heads/master",
+        "rev": "f7f01b70625a09fd1b8affc5bde9c5cc42bda9eb",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/comic-code.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/comic-code.git"
+      }
+    },
     "dar": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -142,6 +187,22 @@
       "original": {
         "owner": "anoosa1",
         "repo": "dar",
+        "type": "github"
+      }
+    },
+    "discordo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794943706,
+        "narHash": "sha256-RlK4+Fq5hfM1YqTRDjd+daHBbuyD3GvuXYeuJehIRSs=",
+        "owner": "ayn2op",
+        "repo": "discordo",
+        "rev": "976d7584f1a9db706c4304eba0d2b1782ffc4450",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ayn2op",
+        "repo": "discordo",
         "type": "github"
       }
     },
@@ -184,22 +245,6 @@
     "flake-compat": {
       "flake": false,
       "locked": {
-        "lastModified": 1747046372,
-        "narHash": "sha256-CIVLLkVgvHYbgI2UpXvIIBJ12HWgX+fjA8Xf8PUmqCY=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "9100a0f413b0c601e0533d1d94ffd501ce2e7885",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-compat_2": {
-      "flake": false,
-      "locked": {
         "lastModified": 1777699697,
         "narHash": "sha256-Eg9b/rq/ECYwNwEXs5i9wHyhxNI0JrYx2srdI2uZMaQ=",
         "ref": "refs/heads/main",
@@ -211,6 +256,22 @@
       "original": {
         "type": "git",
         "url": "https://git.lix.systems/lix-project/flake-compat.git"
+      }
+    },
+    "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1747046372,
+        "narHash": "sha256-CIVLLkVgvHYbgI2UpXvIIBJ12HWgX+fjA8Xf8PUmqCY=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "9100a0f413b0c601e0533d1d94ffd501ce2e7885",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
       }
     },
     "flake-parts": {
@@ -250,6 +311,36 @@
         "owner": "hercules-ci",
         "repo": "flake-parts",
         "type": "github"
+      }
+    },
+    "font-awesome-pro": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797661742,
+        "narHash": "sha256-oREH06sDkVJMjoemkSi/0+L99nGSIt8HmYzWtaQFHZY=",
+        "ref": "refs/heads/main",
+        "rev": "e2d474fbff291874b3c907930942a9fcea72e68e",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/font-awesome-pro.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/font-awesome-pro.git"
+      }
+    },
+    "fourget": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797320278,
+        "narHash": "sha256-u+FymOhaScveyuhMv3aT6yqXKFYxgInTkn44e6qARyU=",
+        "rev": "0c35e53a3442c4d4b8b9ce925d2e55251fda96c6",
+        "type": "tarball",
+        "url": "https://git.lolcat.ca/api/v1/repos/lolcat/4get/archive/0c35e53a3442c4d4b8b9ce925d2e55251fda96c6.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://git.4rpa.net/lolcat/4get/archive/master.tar.gz"
       }
     },
     "fromYaml": {
@@ -363,7 +454,7 @@
     },
     "nix-minecraft": {
       "inputs": {
-        "flake-compat": "flake-compat",
+        "flake-compat": "flake-compat_2",
         "nixpkgs": "nixpkgs_2",
         "systems": "systems"
       },
@@ -446,19 +537,6 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1790046670,
-        "narHash": "sha256-OJe62m8gZx4xEAQnMcqH1u31/uu4Xf0q2ykAEHZfgrg=",
-        "rev": "6774f7bc253789b113a4f39285dc0fa100abeacc",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1077996.6774f7bc2537/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_5": {
-      "locked": {
         "lastModified": 1785454630,
         "narHash": "sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH+zRHqg8=",
         "owner": "NixOS",
@@ -500,9 +578,12 @@
     },
     "nvf": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat",
         "mnw": "mnw",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": [
+          "apkgs",
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1794941510,
@@ -520,9 +601,7 @@
     },
     "root": {
       "inputs": {
-        "ashell": "ashell",
-        "atk": "atk",
-        "awm": "awm",
+        "apkgs": "apkgs",
         "dar": "dar",
         "disko": "disko",
         "flake-parts": "flake-parts",
@@ -531,31 +610,24 @@
         "import-tree": "import-tree",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_3",
-        "nvf": "nvf",
-        "rust-overlay": "rust-overlay",
         "secrets": "secrets",
         "sops-nix": "sops-nix",
-        "stylix": "stylix",
-        "wrappers": "wrappers"
+        "stylix": "stylix"
       }
     },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+    "scripts": {
+      "flake": false,
       "locked": {
-        "lastModified": 1795604585,
-        "narHash": "sha256-rsB/BPQf+Q9p7O7WhqtmG64b3F175ly7swafxWS1etM=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "67021b279bfffe654a0201ede805748a255ae5a7",
+        "lastModified": 1797605504,
+        "narHash": "sha256-AzA5YUgRvaNdSZEgLO/XlDpC2sXmXyjY+4vWOOquA/k=",
+        "owner": "anoosa1",
+        "repo": "scripts",
+        "rev": "23773ea7cb2fad2949df7a90515463d949464d53",
         "type": "github"
       },
       "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
+        "owner": "anoosa1",
+        "repo": "scripts",
         "type": "github"
       }
     },
@@ -595,6 +667,24 @@
         "type": "github"
       }
     },
+    "stardew-valley": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797661744,
+        "lfs": true,
+        "narHash": "sha256-3OHqePvxWzWjReL7vQCVEG/eXDoott9CotJjjv9y8BI=",
+        "ref": "refs/heads/main",
+        "rev": "d89256f5149ea935427b73f5f971d4661f17456a",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/stardew-valley.git"
+      },
+      "original": {
+        "lfs": true,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/stardew-valley.git"
+      }
+    },
     "stylix": {
       "inputs": {
         "base16": "base16",
@@ -604,7 +694,7 @@
         "firefox-gnome-theme": "firefox-gnome-theme",
         "flake-parts": "flake-parts_2",
         "gnome-shell": "gnome-shell",
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_4",
         "nur": "nur",
         "systems": "systems_2",
         "tinted-kitty": "tinted-kitty",
@@ -654,6 +744,23 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "t3code": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797068079,
+        "narHash": "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=",
+        "owner": "pingdotgg",
+        "repo": "t3code",
+        "rev": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pingdotgg",
+        "ref": "v0.1.16",
+        "repo": "t3code",
         "type": "github"
       }
     },
@@ -721,9 +828,27 @@
         "type": "github"
       }
     },
+    "wptui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795112873,
+        "narHash": "sha256-L9xwp/JM0Cr9HNjLkXhJsqncs0az1B+nC/3pzvt62CE=",
+        "owner": "Andiveli",
+        "repo": "wptui",
+        "rev": "8b8474d211f4076f2078cbf6e696e7c908ac9ccb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Andiveli",
+        "ref": "v0.4.0",
+        "repo": "wptui",
+        "type": "github"
+      }
+    },
     "wrappers": {
       "inputs": {
         "nixpkgs": [
+          "apkgs",
           "nixpkgs"
         ]
       },
@@ -738,6 +863,22 @@
       "original": {
         "owner": "BirdeeHub",
         "repo": "nix-wrapper-modules",
+        "type": "github"
+      }
+    },
+    "zigpeek": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794074691,
+        "narHash": "sha256-5z+aTeizysqWEK7ekPn3bD1IgSCuJvHfCp8U5++Gfp4=",
+        "owner": "TanGentleman",
+        "repo": "zigpeek",
+        "rev": "9e220561198dff3edeffea817a3fc51c7665c6b7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TanGentleman",
+        "repo": "zigpeek",
         "type": "github"
       }
     }

@@ -9,18 +9,14 @@
 }:
 {
   flake.nixosModules.atk-greeter = { lib, pkgs, ... }:
-    let
-      system = pkgs.stdenv.hostPlatform.system;
-    in
     {
       imports = [
-        inputs.atk.nixosModules.atk-greeter
+        inputs.apkgs.nixosModules.atk-greeter
       ];
 
       services.displayManager.atk-greeter = {
-        package = lib.mkDefault self.packages.${system}.atk-greeter;
         compositor.name = lib.mkDefault "awm";
-        fontFile = lib.mkDefault "${self.packages.${system}.comic-code}/share/fonts/opentype/Comic Code.otf";
+        fontFile = lib.mkDefault "${pkgs.apkgs.comic-code}/share/fonts/opentype/Comic Code.otf";
         arabicFontFile = lib.mkDefault "${pkgs.noto-fonts}/share/fonts/noto/NotoSansArabic.ttf";
         wallpaper = lib.mkDefault "/home/anas/pics/saved pics/wallpapers/catppuccin/wheat.png";
 
